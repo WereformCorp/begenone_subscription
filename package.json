@@ -1,0 +1,44 @@
+{
+  "name": "begenone_subscription",
+  "version": "1.0.0",
+  "description": "subscription microservice for begenone",
+  "main": "server.js",
+  "scripts": {
+    "start": "nodemon server.js",
+    "prod": "node server.js",
+    "start:prod": "cross-env NODE_ENV=production node server.js",
+    "debug": "ndb server.js "
+  },
+  "author": "Areesh Alam",
+  "license": "ISC",
+  "devDependencies": {
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-prettier": "^5.2.3",
+    "eslint-plugin-react": "^7.37.4"
+  },
+  "dependencies": {
+    "auth-middleware-begenone": "^1.0.0",
+    "axios": "^1.8.1",
+    "begenone_subscription": "file:",
+    "compression": "^1.8.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "helmet": "^8.0.0",
+    "lib_user_db-begenone": "^1.1.12",
+    "mongoose": "^8.10.1",
+    "morgan": "^1.10.0",
+    "ndb": "^1.1.5",
+    "nodemailer": "^6.10.0",
+    "nodemon": "^3.1.9",
+    "stripe": "^17.7.0",
+    "xss-clean": "^0.1.4"
+  }
+}
