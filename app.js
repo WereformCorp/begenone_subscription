@@ -84,19 +84,6 @@ app.set("views", path.join(__dirname, "views"));
 // Serving static files
 app.use(express.static(path.join(__dirname, "public")));
 
-// app.use(
-//   cors(
-//     {
-//       origin: 'http://localhost:5000', // shell domain
-//       credentials: true, // REQUIRED to allow cookies
-//     },
-//     {
-//       origin: 'http://localhost:5008', // settings domain
-//       credentials: true, // REQUIRED to allow cookies
-//     }
-//   )
-// );
-
 // SET SECURITY HTTP HEADERS
 app.use(
   helmet({
