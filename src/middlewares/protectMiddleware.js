@@ -1,3 +1,11 @@
+/**
+ * File: protectMiddleware.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Validate JWT via Auth microservice `authenticate` POST; set `req.user` from response.
+ */
+
 const axios = require("axios");
 const catchAsync = require("../utils/catchAsync");
 
