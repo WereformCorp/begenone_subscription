@@ -1,3 +1,11 @@
+/**
+ * File: server.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Process entry: `config.env`, Mongo via shared `lib_user_db-begenone`, HTTP listen, fatal process handlers.
+ */
+
 const { dbConnect } = require("lib_user_db-begenone");
 const dotenv = require("dotenv");
 

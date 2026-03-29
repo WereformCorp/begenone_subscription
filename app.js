@@ -1,3 +1,16 @@
+/**
+ * File: app.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Express app for the Subscription microservice: CORS allowlist, security middleware, JSON routes under `/api/v1/subscription`.
+ *
+ * Flow Overview:
+ * 1. Helmet, morgan (dev), JSON/urlencoded, cookies, mongoSanitize, xss, compression.
+ * 2. `req.user` → `res.locals.user` via `attachUserToLocals`.
+ * 3. Mount `indexRouter`; health `/`; 404 via `AppError`.
+ */
+
 const path = require("path");
 const express = require("express");
 const morgan = require("morgan");
