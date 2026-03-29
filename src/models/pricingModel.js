@@ -1,3 +1,11 @@
+/**
+ * File: pricingModel.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Mongoose `Pricing` schema: plan name enum, price, feature flags (`Map`), optional numeric limits, `active`, timestamps.
+ */
+
 const mongoose = require("mongoose");
 
 // Define the schema for the Subscription model

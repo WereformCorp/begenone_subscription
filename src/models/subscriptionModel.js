@@ -1,3 +1,11 @@
+/**
+ * File: subscriptionModel.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Mongoose `Subscription` schema: user ref, pricing ref, Stripe id, dates, payment details, status enum, `autoRenew`, `active`.
+ */
+
 const mongoose = require("mongoose");
 
 const subscriptionSchema = new mongoose.Schema({
