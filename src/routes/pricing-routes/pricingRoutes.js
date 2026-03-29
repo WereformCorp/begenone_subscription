@@ -1,3 +1,14 @@
+/**
+ * File: pricingRoutes.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Pricing API: list/create plans, protected Stripe checkout session by `pricingID`.
+ *
+ * Flow Overview:
+ * - GET `/checkout-session/:pricingID` → `protect` → `getCheckoutSession`; GET|POST `/` → `getPricings` / `createSubscription`.
+ */
+
 const express = require("express");
 // const { body, validationResult } = require('express-validator');
 

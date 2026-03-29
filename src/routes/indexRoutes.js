@@ -1,3 +1,11 @@
+/**
+ * File: indexRoutes.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Aggregate pricing and subscription route modules under `/route-pricings` and `/route-subscriptions`.
+ */
+
 const express = require("express");
 
 const pricingRouter = require("./pricing-routes/pricingRoutes");
