@@ -1,3 +1,11 @@
+/**
+ * File: email.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Send email via nodemailer using SMTP settings from environment variables.
+ */
+
 // eslint-disable-next-line import/no-extraneous-dependencies
 const nodemailer = require('nodemailer');
 

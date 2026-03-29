@@ -1,3 +1,11 @@
+/**
+ * File: appError.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Operational HTTP error class: `statusCode`, derived `status`, `isOperational`.
+ */
+
 class AppError extends Error {
   constructor(message, statusCode) {
     super(message);

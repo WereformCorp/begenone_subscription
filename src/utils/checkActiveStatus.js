@@ -1,3 +1,11 @@
+/**
+ * File: checkActiveStatus.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - If `res.locals.user` is inactive, redirect to `/re-verify`; else continue.
+ */
+
 module.exports = async (req, res, next) => {
   const { user } = res.locals;
   if (user)
