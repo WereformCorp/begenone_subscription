@@ -1,3 +1,11 @@
+/**
+ * File: getCheckoutSession.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Placeholder for Stripe Checkout session creation (implementation commented); wired from pricing routes behind `protect`.
+ */
+
 // const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 
 const catchAsync = require("../utils/catchAsync");

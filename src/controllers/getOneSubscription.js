@@ -1,3 +1,11 @@
+/**
+ * File: getOneSubscription.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - HTTP handler: `GET` subscription by Mongo `_id` from route params.
+ */
+
 "use strict";
 
 /**

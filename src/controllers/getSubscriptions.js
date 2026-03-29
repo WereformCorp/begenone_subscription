@@ -1,3 +1,11 @@
+/**
+ * File: getSubscriptions.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - HTTP handler: list all subscription documents (`Subscription.find()`).
+ */
+
 const Subscription = require("../models/subscriptionModel");
 const catchAsync = require("../utils/catchAsync");
 

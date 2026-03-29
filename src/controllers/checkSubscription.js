@@ -1,3 +1,14 @@
+/**
+ * File: checkSubscription.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Export `checkSubscription` (hard gate for features like video upload) and `checkUserSubscription` (soft UI flags on `res.locals`).
+ *
+ * Flow Overview:
+ * - Load user + `currentActiveSubscription`, resolve `Subscription` + `Pricing`, validate `videoUpload` / status; or set `subscriptionValid` / `showAds`.
+ */
+
 "use strict";
 
 /**

@@ -1,3 +1,11 @@
+/**
+ * File: createPricingCheckout.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Legacy/unused insecure checkout flow (entire implementation commented): query-param subscription creation.
+ */
+
 // const catchAsync = require('../../utils/catchAsync');
 // const Subscription = require('../../models/subscriptionModel');
 

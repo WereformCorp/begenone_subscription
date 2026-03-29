@@ -1,3 +1,11 @@
+/**
+ * File: verifyStripeWebhook.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Verify Stripe webhook `stripe-signature` against raw body; return parsed `event` or send 400.
+ */
+
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 // Verifies the Stripe webhook signature

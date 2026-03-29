@@ -1,3 +1,11 @@
+/**
+ * File: updateSubscriptionStatus.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - DB helper: `findOneAndUpdate` subscription by `stripeId` with `status`, `active`, `endDate`.
+ */
+
 const Subscription = require("../models/subscriptionModel");
 
 // Utility to update subscription status in the database

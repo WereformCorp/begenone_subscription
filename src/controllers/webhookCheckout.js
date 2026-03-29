@@ -1,3 +1,14 @@
+/**
+ * File: webhookCheckout.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Stripe webhook entry and helpers: `deleteSubscriptionStatus` updates DB from Stripe subscription payload; main handler largely stubbed.
+ *
+ * Flow Overview:
+ * - Intended path: verify signature, branch on event type (`checkout.session.completed`, subscription updates); `createBookingCheckout` commented out.
+ */
+
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 const catchAsync = require("../utils/catchAsync");
 const Subscription = require("../models/subscriptionModel");

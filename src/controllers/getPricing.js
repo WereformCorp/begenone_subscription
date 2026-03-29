@@ -1,3 +1,11 @@
+/**
+ * File: getPricing.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - HTTP handler: return all `Pricing` documents for plan selection and feature display.
+ */
+
 "use strict";
 
 /**

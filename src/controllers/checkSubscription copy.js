@@ -1,3 +1,11 @@
+/**
+ * File: checkSubscription copy.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Alternate/stale copy of subscription gate middleware; exports stubbed `checkSubscription` and commented `checkUserSubscription` body.
+ */
+
 // middlewares/checkSubscription.js
 const Subscription = require("../models/subscriptionModel");
 const Pricing = require("../models/pricingModel");

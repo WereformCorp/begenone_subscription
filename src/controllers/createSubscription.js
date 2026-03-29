@@ -1,3 +1,11 @@
+/**
+ * File: createSubscription.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - HTTP handler: create `Subscription` from body (`user`, `pricingName`, `pricings`, `autoRenew`); default `status: "active"`.
+ */
+
 "use strict";
 
 /**

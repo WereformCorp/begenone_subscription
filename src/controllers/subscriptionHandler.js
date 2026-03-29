@@ -1,3 +1,11 @@
+/**
+ * File: subscriptionHandler.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Post-checkout hook (`applySubscription`): intended to deactivate prior plan and attach new subscription on user (logic commented).
+ */
+
 // THIS FILE HANDLES WHAT HAPPENS AFTER A CERTAIN SUBSCRIPTION IS SUCCESSFULL
 // const axios = require('axios');
 

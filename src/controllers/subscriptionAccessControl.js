@@ -1,3 +1,11 @@
+/**
+ * File: subscriptionAccessControl.js
+ * Service: begenone_subscription
+ *
+ * Purpose:
+ * - Middleware: require an `active` subscription for `req.user.id` with `validUntil` in the future (note: `validUntil` may not exist on schema).
+ */
+
 const Subscription = require("../models/subscriptionModel");
 
 const checkSubscriptionAccess = async (req, res, next) => {
