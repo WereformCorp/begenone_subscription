@@ -1,19 +1,16 @@
 /**
- * File: indexRoutes.js
- * Service: begenone_subscription
+ * Top-level router for the subscription microservice, mounted at `/api/v1/pricings`.
  *
- * Purpose:
- * - Aggregate pricing and subscription route modules under `/route-pricings` and `/route-subscriptions`.
+ * - `/` — list/create pricing, checkout by pricing id
+ * - `/subscriptions` — list subscriptions, get one by id
  */
-
 const express = require("express");
-
-const pricingRouter = require("./pricing-routes/pricingRoutes");
-const subscriptionRouter = require("./subscription-routes/subscriptionRoutes");
+const pricingRouter = require("./pricing/pricingRoutes");
+const subscriptionRouter = require("./pricing/subscriptionRoutes");
 
 const router = express.Router({ mergeParams: true });
 
-router.use("/route-pricings", pricingRouter);
-router.use("/route-subscriptions", subscriptionRouter);
+router.use("/", pricingRouter);
+router.use("/subscriptions", subscriptionRouter);
 
 module.exports = router;

@@ -51,6 +51,9 @@ const subscriptionSchema = new mongoose.Schema({
     type: Boolean,
     default: true,
   },
+  validUntil: {
+    type: Date,
+  },
 });
 
 // subscriptionSchema.pre(/^find/, function (next) {

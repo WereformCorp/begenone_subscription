@@ -1,11 +1,6 @@
 /**
- * File: subscriptionRoutes.js
- * Service: begenone_subscription
- *
- * Purpose:
- * - Read subscription collection: list all, get one by `:id`.
+ * Subscription read API under /api/v1/pricings/subscriptions
  */
-
 const express = require("express");
 const { getSubscriptions } = require("../../controllers/getSubscriptions");
 const { getOneSubscription } = require("../../controllers/getOneSubscription");

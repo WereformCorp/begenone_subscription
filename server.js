@@ -1,15 +1,8 @@
 /**
- * File: server.js
- * Service: begenone_subscription
- *
- * Purpose:
- * - Process entry: `config.env`, Mongo via shared `lib_user_db-begenone`, HTTP listen, fatal process handlers.
+ * Process entry: config.env, Mongo connection, HTTP listen, fatal process handlers.
  */
-
-const { dbConnect } = require("lib_user_db-begenone");
-const dotenv = require("dotenv");
-
 const path = require("path");
+const dotenv = require("dotenv");
 
 dotenv.config({ path: path.join(__dirname, "./config.env") });
 
@@ -22,7 +15,6 @@ process.on("uncaughtException", (err) => {
   process.exit(1);
 });
 
-// Environment Variables
 const {
   DATABASE_USERNAME,
   DATABASE_PASSWORD,
@@ -31,32 +23,37 @@ const {
   DATABASE_OPTIONS,
 } = process.env;
 
-// Validate and connect
-try {
-  const DB_URI = `mongodb+srv://${DATABASE_USERNAME}:${DATABASE_PASSWORD}@${DATABASE_CLUSTER}/${DATABASE}?${DATABASE_OPTIONS}`;
-  dbConnect(
-    DB_URI,
-    DATABASE_USERNAME,
-    DATABASE_PASSWORD,
-    DATABASE_CLUSTER,
-    DATABASE,
-    DATABASE_OPTIONS,
-  );
-} catch (error) {
-  console.error("❌ Error initializing database:", error.message);
-  process.exit(1);
-}
+const { connectDB } = require("./src/config/database");
 
-// Microservice runs on PORT 5000
-const PORT = process.env.PORT || 5000;
+// Validate and connect (URI may be built inside connectDB from these vars)
+(async () => {
+  try {
+    if (
+      !process.env.MONGODB_URI?.trim() &&
+      !process.env.DATABASE_URI?.trim() &&
+      (!DATABASE_USERNAME ||
+        !DATABASE_PASSWORD ||
+        !DATABASE_CLUSTER ||
+        !DATABASE)
+    ) {
+      throw new Error(
+        "Missing database config: set MONGODB_URI/DATABASE_URI or DATABASE_USERNAME, DATABASE_PASSWORD, DATABASE_CLUSTER, DATABASE",
+      );
+    }
+    await connectDB();
+  } catch (error) {
+    console.error("❌ Error initializing database:", error.message);
+    process.exit(1);
+  }
 
-const app = require("./app");
+  const PORT = process.env.PORT || 5000;
+  const app = require("./app");
 
-app.listen(PORT, () => console.log(`🚀 DB Service running on port ${PORT}`));
+  app.listen(PORT, () => console.log(`🚀 DB Service running on port ${PORT}`));
 
-// Handle unhandled promise rejections
-process.on("unhandledRejection", (err) => {
-  console.error("❌ UNHANDLED REJECTION! Shutting down...");
-  console.error(err);
-  process.exit(1);
-});
+  process.on("unhandledRejection", (err) => {
+    console.error("❌ UNHANDLED REJECTION! Shutting down...");
+    console.error(err);
+    process.exit(1);
+  });
+})();
